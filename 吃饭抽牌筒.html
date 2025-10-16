@@ -80,10 +80,19 @@
             font-weight: bold;
         }
 
+        /* 关键修改：卡片背面添加自定义背景图 */
         .card-back {
-            background-color: #2c3e50;
+            /* 1. 替换成你的图片路径（本地/在线都可以） */
+            background-image: url("/Users/jessielijie/Desktop/干饭.png");
+            /* 2. 图片自适应卡片（覆盖且不变形，超出部分裁剪） */
+            background-size: cover;
+            /* 3. 图片居中显示，避免偏移 */
+            background-position: center;
+            /* 4. 文字颜色：根据图片深浅调整（这里用白色，加阴影更清晰） */
             color: white;
             font-size: 24px;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8); /* 文字阴影，增强可读性 */
             transform: rotateY(180deg);
         }
 
@@ -119,7 +128,7 @@
         // 内置的9个选项
         const cardContents = [
             '5楼', '东来顺', '辣椒炒肉',
-            '物美', '春卷', '不吃',
+            '物美', '春饼', '不吃',
             '韵日料', '炒鸡', '米村拌饭'
         ];
 
@@ -157,9 +166,8 @@
                 container.appendChild(card);
                 gridContainer.appendChild(container);
 
-                // 添加翻牌点击事件（核心修复）
+                // 添加翻牌点击事件
                 card.addEventListener('click', () => {
-                    // 只有背面朝上时才能翻牌（flipped类表示背面朝上）
                     if (card.classList.contains('flipped')) {
                         card.classList.remove('flipped');
                     }
